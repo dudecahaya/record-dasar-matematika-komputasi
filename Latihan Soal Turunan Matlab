@@ -1,0 +1,243 @@
+Bab 10 Turunan dengan Matlab
+Soal 10.1
+>> x = -5:0.1:5;
+y = -5:0.1:5;
+% Membentuk grid koordinat 2D
+[X, Y] = meshgrid(x, y);
+% Menghitung nilai fungsi z = f(x, y) = 2x cos(2y)
+Z = 2 * X .* cos(2 * Y);
+% Gambar grafik permukaan 3D
+figure
+surfc(X, Y, Z)
+colorbar
+grid on
+xlabel('Sumbu X')
+ylabel('Sumbu Y')
+zlabel('f(x, y)')
+title('Grafik Permukaan 3D f(x, y) = 2x cos(2y)')
+
+Soal 10.2
+>> syms x h
+
+f1 = limit(sin(2*x) / (2*x), x, 0)
+
+f2 = limit((cos(2*x + h) - cos(2*x)) / h, h, 0)
+ 
+f1 =
+ 
+1
+ 
+ 
+f2 =
+ 
+-sin(2*x)
+
+Soal 10.3
+>> syms t
+f1 = 2*t^6 + 5*t^2 + 10;
+f2 = 2*cos(t);
+f3 = 2*t^6 + 10*cos(t);
+f4 = 2*t^5 + 5*t + 10;
+f5 = 2*sin(2*t);
+df1 = diff(f1, t)
+df2 = diff(f2, t)
+df3 = diff(f3, t)
+df4 = diff(f4, t);
+nilai_df4 = subs(df4, t, 2)
+df5 = diff(f5, t);
+nilai_df5 = subs(df5, t, 0)
+
+df1 =
+
+12*t^5 + 10*t
+
+
+df2 =
+
+-2*sin(t)
+
+df3 =
+
+12*t^5 - 10*sin(t)
+
+
+nilai_df4 =
+
+165
+
+
+nilai_df5 =
+
+4
+
+Soal 10.4
+>> syms t
+y = cos(4*t);
+d3y  = diff(y, t, 3)
+d4y  = diff(y, t, 4)
+d7y  = diff(y, t, 7)
+d12y = diff(y, t, 12)
+d15y = diff(y, t, 15)
+
+d3y =
+
+64*sin(4*t)
+
+
+d4y =
+
+256*cos(4*t)
+
+
+d7y =
+
+16384*sin(4*t)
+
+d12y =
+
+16777216*cos(4*t)
+
+
+d15y =
+
+1073741824*sin(4*t)
+
+Soal 10.5
+>> syms x y
+z = y^2 * cos(y * x^2);
+dz_dx = diff(z, x)
+dz_dy = diff(z, y)
+
+dz_dx =
+
+-2*x*y^3*sin(x^2*y)
+
+
+dz_dy =
+
+2*y*cos(x^2*y) - x^2*y^2*sin(x^2*y)
+
+Soal 10.6
+>> syms x y
+f = y * exp(x) - sin(y / x) + y^3 * x^2;
+d2f_dx2  = diff(f, x, 2)
+d2f_dy2  = diff(f, y, 2)
+d2f_dydx = diff(diff(f, x), y)
+d2f_dxdy = diff(diff(f, y), x)
+
+d2f_dx2 =
+
+y*exp(x) + 2*y^3 + (y^2*sin(y/x))/x^4 - (2*y*cos(y/x))/x^3
+
+
+d2f_dy2 =
+
+sin(y/x)/x^2 + 6*x^2*y
+
+
+d2f_dydx =
+
+exp(x) + cos(y/x)/x^2 + 6*x*y^2 - (y*sin(y/x))/x^3
+
+
+d2f_dxdy =
+
+exp(x) + cos(y/x)/x^2 + 6*x*y^2 - (y*sin(y/x))/x^3
+
+Soal 10.7
+>> syms x y z
+f = z*y + 4*x*z + 5*z*y;
+df_dx = diff(f, x)
+df_dy = diff(f, y)
+df_dz = diff(f, z)
+
+df_dx =
+
+4*z
+
+
+df_dy =
+
+6*z
+
+
+df_dz =
+
+4*x + 6*y
+
+Soal 10.8
+>> syms x y z
+f = 2*x*y*sin(z) + 3*z*sin(x)*cos(x);
+G = gradient(f, [x, y, z])
+
+G =
+
+3*z*cos(x)^2 - 3*z*sin(x)^2 + 2*y*sin(z)
+2*x*sin(z)
+3*cos(x)*sin(x) + 2*x*y*cos(z)
+
+Soal 10.9
+>> syms x y
+f = -(cos(4*x) + sin(4*y))^3;
+G = gradient(f, [x, y])
+[X, Y] = meshgrid(-1:0.1:1, -1:0.1:1);
+Z = -(cos(4*X) + sin(4*Y)).^3;
+[DX, DY] = gradient(Z, 0.1, 0.1);
+figure
+surfc(X, Y, Z)
+colorbar
+xlabel('Sumbu X'); ylabel('Sumbu Y'); zlabel('f(x, y)')
+title('Bentuk Permukaan 3D')
+
+G =
+
+12*sin(4*x)*(cos(4*x) + sin(4*y))^2
+-12*cos(4*y)*(cos(4*x) + sin(4*y))^2
+(hasil gambar ada di file pdf)
+
+Soal 10.10
+>> syms x
+z = (sin(6*x^2))^2;
+dz_dx = diff(z, x)
+
+dz_dx =
+
+24*x*cos(6*x^2)*sin(6*x^2)
+
+Soal 10.11
+>> x = -5:0.1:5;
+y = -5:0.1:5;
+[x, y] = meshgrid(x, y);
+z = y.^3 - 3*y.*(x.^2);
+figure
+surfc(x, y, z)
+colorbar
+grid on
+xlabel('Sumbu X')
+ylabel('Sumbu Y')
+zlabel('f(x, y)')
+title('Gambar Grafik f(x, y) = y^3 - 3yx^2')
+(hasil ga,bar di file pdf)
+
+Soal 10.12
+>> v = [4 3 1 2 5 8 9 7];
+[valor_max, pos_max] = max(v)
+[valor_min, pos_min] = min(v)
+
+valor_max =
+
+9
+
+
+pos_max =
+
+7
+
+valor_min =
+
+1
+
+
+pos_min =
+
+3
