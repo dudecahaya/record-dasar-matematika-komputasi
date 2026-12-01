@@ -1,0 +1,137 @@
+Soal Gambar Bidang Bab 8
+
+Soal 8.1
+>> Po = [1 3];
+u  = [2 1];
+v  = [5 -2];
+m  = u + v;
+n  = u - v;
+figure
+hold on
+grid on
+axis equal
+% Gambar keempat vektor dari titik pangkal Po
+h1 = quiver(Po(1), Po(2), u(1), u(2), 0, 'b', 'LineWidth', 2);
+h2 = quiver(Po(1), Po(2), v(1), v(2), 0, 'g', 'LineWidth', 2);
+h3 = quiver(Po(1), Po(2), m(1), m(2), 0, 'r', 'LineWidth', 2);
+h4 = quiver(Po(1), Po(2), n(1), n(2), 0, 'm', 'LineWidth', 2);
+% Tandai titik pangkal Po dan Keterangan
+h0 = plot(Po(1), Po(2), 'ko', 'MarkerFaceColor', 'w', 'MarkerSize', 6);
+xlabel('Sumbu X')
+ylabel('Sumbu Y')
+title('Penjumlahan dan Pengurangan Vektor')
+legend([h1 h2 h3 h4 h0], sprintf('Vektor u [%g, %g]', u(1), u(2)), sprintf('Vektor v [%g, %g]', v(1), v(2)), sprintf('Vektor m = u + v [%g, %g]', m(1), m(2)), sprintf('Vektor n = u - v [%g, %g]', n(1), n(2)), sprintf('Titik Pangkal Po (%g,%g)', Po(1), Po(2)), 'Location', 'southwest')
+hold off
+
+Soal 8.2
+>> Po = [1 3];
+u  = [-5 -3];
+v  = [1 7];
+m  = u + v;
+n  = u - v;
+figure
+hold on
+grid on
+axis equal
+% Gambar keempat vektor dari titik pangkal Po
+h1 = quiver(Po(1), Po(2), u(1), u(2), 0, 'b', 'LineWidth', 2);
+h2 = quiver(Po(1), Po(2), v(1), v(2), 0, 'g', 'LineWidth', 2);
+h3 = quiver(Po(1), Po(2), m(1), m(2), 0, 'r', 'LineWidth', 2);
+h4 = quiver(Po(1), Po(2), n(1), n(2), 0, 'm', 'LineWidth', 2);
+% Tandai titik pangkal Po dan Keterangan
+h0 = plot(Po(1), Po(2), 'ko', 'MarkerFaceColor', 'w', 'MarkerSize', 6);
+xlabel('Sumbu X')
+ylabel('Sumbu Y')
+title('Penjumlahan dan Pengurangan Vektor')
+legend([h1 h2 h3 h4 h0], sprintf('Vektor u [%g, %g]', u(1), u(2)), sprintf('Vektor v [%g, %g]', v(1), v(2)), sprintf('Vektor m = u + v [%g, %g]', m(1), m(2)), sprintf('Vektor n = u - v [%g, %g]', n(1), n(2)), sprintf('Titik Pangkal Po (%g,%g)', Po(1), Po(2)), 'Location', 'southwest')
+hold off
+
+Soal 8.3
+>> t = -15:0.1:15;
+x = 2*t.^2 + 6*t + 4;
+y = -t - 5;
+figure
+plot(t, x, 'b', t, y, 'r', 'LineWidth', 2)
+grid on
+xlabel('t')
+ylabel('f(t)')
+title('Grafik x(t) dan y(t) terhadap t')
+legend('x(t) = 2t^2 + 6t + 4', 'y(t) = -t - 5')
+
+soal 8.4
+>> t = -15:0.1:15;
+x = 10*cos(t);
+y = 15*sin(t);
+figure
+plot(x, y, 'b', 'LineWidth', 2)
+grid on
+axis equal
+xlabel('x(t)')
+ylabel('y(t)')
+title('Grafik Persamaan Elips (8.131) dan (8.132)')
+
+
+soal 8.9
+>> u = [2 1];
+v = [4 2];
+a = 2*u + v
+b = u - 2*v
+c = 4*u
+d = 3*v
+e = -5*u
+f = -2*v
+
+a = 1×2
+     8     4
+
+
+b = 1×2
+     -6     -3
+
+
+c = 1×2
+     8     4
+
+
+d = 1×2
+     12     6
+
+
+e = 1×2
+     -10     -5
+
+
+f = 1×2
+     -8     -4
+
+Soal 8.10
+>> u = [2 4];
+v = [6 3];
+a = norm(u)
+b = norm(v)
+c = norm(u + v)
+d = norm(2*u)
+e = norm((-3)*u)
+
+a =
+
+4.4721
+
+
+b =
+
+6.7082
+
+c =
+
+10.6301
+
+
+d =
+
+8.9443
+
+
+e =
+
+13.4164
