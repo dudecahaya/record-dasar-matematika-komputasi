@@ -1,0 +1,105 @@
+Soal Bab 11 Integral Matlab
+
+Soal 11.1
+>> syms x
+f = int(-20*x / (1 + x^2)^2, x)
+
+f =
+
+10/(x^2 + 1)
+
+Soal 11.2
+>> syms x z
+f = int(5*x / (1 + z^2), z)
+
+f =
+
+5*x*atan(z)
+
+Soal 11.3
+>> syms x
+f = int(2*x * log(1 + x), x, 0, 1)
+
+f =
+
+1/2
+
+Soal 11.4
+>> syms x t
+f = int(2*x, x, 1, cos(t))
+
+f =
+
+-sin(t)^2
+
+Soal 11.5
+>> syms x a b c s
+M = [a*x, b*x^2; c*x^3, s];
+f = int(M, x)
+
+f =
+
+[(a*x^2)/2, (b*x^3)/3]
+[(c*x^4)/4, s*x]
+
+Soal 11.6
+>> f = @(x) x .* exp(-x.^3 + 5);
+hasil = integral(f, 0, 2)
+
+hasil =
+
+66.9816
+
+Soal 11.7
+>> f = @(x) 1 ./ (x.^2 - 4*x - 10);
+hasil = integral(f, 0, 5)
+
+hasil =
+
+-0.4544
+
+Soal 11.8
+>> syms x y
+f = 2*x + 3*y + 10;
+hasil = int(int(f, x, 1, 5), y, 0, 5)
+
+hasil =
+
+470
+
+Soal 11.9
+>> syms x y
+f = 25*x^2 + 15*y;
+hasil = int(int(f, x, 1, 2), y, 0, 3)
+
+hasil =
+
+485/2
+
+Soal 11.10
+>> f = @(x, y) exp(2*x + y);
+hasil = integral2(f, 0, 2, 0, 3, 'AbsTol', 0.0001)
+
+hasil =
+
+511.4747
+
+Soal 11.11
+>> f = @(x, y) x .* sin(y);
+hasil = integral2(f, 0, 7, 0, 10, 'AbsTol', 0.0001)
+
+hasil =
+
+45.0573
+
+Soal 11.12
+>> syms x y z
+f = 4*x + 3*y + 2*z;
+hasil = int(int(int(f, x, -2, 5), y, 0, 3), z, 0, 2)
+
+hasil =
+
+525
+
+Soal 11.13
+(SOAL RUSAK, INTEGRAL TENTU TIDAK MEMILIKI BATAS ATAS)
