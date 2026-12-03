@@ -1,0 +1,454 @@
+Soal Polynomia bab 12
+
+Soal 12.1
+>> p = [1 3 2]
+q = [1 0 4 7]
+
+p = 1×3
+1
+3
+2
+
+
+
+q = 1×4
+1
+0
+4
+7
+
+
+Soal 12.2
+>> akar_p = roots(p)
+akar_q = roots(q)
+
+akar_p = 2×1
+-2
+-1
+
+
+
+akar_q = 3×1 complex
+0.6277 + 2.2764i
+0.6277 - 2.2764i
+-1.2554 + 0.0000i
+
+
+Soal 12.3
+>> A = [1 4 4; 7 2 5; 9 7 4];
+poli_A = poly(A)
+
+poli_A = 1×4
+1.0000
+-7.0000
+-85.0000
+-165.0000
+
+
+Soal 12.4
+>> p = [1 3 2];
+q = [1 0 4 7];
+s = 3;
+nilai_p = polyval(p, s)
+nilai_q = polyval(q, s)
+
+nilai_p =
+
+20
+
+
+nilai_q =
+
+46
+
+Soal 12.5
+>> n = [1 3 2 1];
+d = [1 5 4 3 2];
+s = [10 5 3 1];
+nilai_n = polyval(n, s)
+nilai_d = polyval(d, s)
+nilai_H = nilai_n ./ nilai_d
+
+nilai_n = 1×4
+1321
+211
+61
+7
+
+
+
+nilai_d = 1×4
+15432
+1367
+263
+15
+
+
+
+nilai_H = 1×4
+0.0856
+0.1544
+0.2319
+0.4667
+
+
+Soal 12.6
+>> p2 = [1 8 9 7 10];
+p3 = [1 10 5 3 2 1];
+hasil_p2_a = polyval(p2, 5)
+hasil_p3_a = polyval(p3, 1)
+hasil_p2_b = polyval(p2, 3 - 5j)
+hasil_p3_b = polyval(p3, 2 - 4j)
+
+hasil_p2_a =
+
+1895
+
+
+hasil_p3_a =
+
+22
+
+hasil_p2_b =
+
+-2.3410e+03 + 5.7500e+02i
+
+
+hasil_p3_b =
+
+-2.7900e+02 + 5.0800e+03i
+
+Soal 12.7
+>> p1 = [1 4 -5 6 -4 2];
+p2 = [1 2 -7 6 10];
+p3 = [1 -3 -4 -2];
+p4 = [1 -3 10];
+p5 = [1 -5];
+a = polyval(p1, 1)
+b = polyval(p2, 2)
+c = polyval(p3, 3)
+d = polyval(p4, 4)
+e = polyval(p5, 5)
+
+a =
+
+4
+
+
+b =
+
+26
+
+c =
+
+-14
+
+
+d =
+
+14
+
+
+e =
+
+0
+
+Soal 12.8
+>> p = [1 -5 6 -4 6];
+x = [1 2 4; 1 3 5; 2 9 4];
+hasil_matriks = polyvalm(p, x)
+
+hasil_matriks = 3×3
+800
+3094
+2360
+1019
+3960
+3049
+1444
+5277
+4913
+
+
+Soal 12.9
+>> p = [1 3 2];
+q = [1 0 4 7];
+hasil_kali = conv(p, q)
+
+hasil_kali = 1×6
+1
+3
+6
+19
+29
+14
+
+
+Soal 12.10
+>> p = [1 3 2];
+q = [1 0 4 7];
+turunan_p = polyder(p)
+turunan_q = polyder(q)
+
+turunan_p = 1×2
+2
+3
+
+
+
+turunan_q = 1×3
+3
+0
+4
+
+
+Soal 12.11
+>> p1 = [3 4 2 2 5 2 5];
+p2 = [1 5 -8 -7 6 10];
+p3 = [3 5 4 2 -3];
+p5 = [1 -20 14];
+p6 = [1 22];
+dp1_1 = polyder(p1)
+dp1_2 = polyder(dp1_1)
+dp2_1 = polyder(p2)
+dp2_2 = polyder(dp2_1)
+dp3_1 = polyder(p3)
+dp3_2 = polyder(dp3_1)
+dp5_1 = polyder(p5)
+dp5_2 = polyder(dp5_1)
+dp6_1 = polyder(p6)
+dp6_2 = polyder(dp6_1)
+
+dp1_1 = 1×6
+18
+20
+8
+6
+10
+2
+
+
+
+dp1_2 = 1×5
+90
+80
+24
+12
+10
+
+
+
+dp2_1 = 1×5
+5
+20
+-24
+-14
+6
+
+
+
+dp2_2 = 1×4
+20
+60
+-48
+-14
+
+
+
+dp3_1 = 1×4
+12
+15
+8
+2
+
+
+
+dp3_2 = 1×3
+36
+30
+8
+
+
+
+dp5_1 = 1×2
+2
+-20
+
+
+
+dp5_2 =
+
+2
+
+
+dp6_1 =
+
+1
+
+
+dp6_2 =
+
+0
+
+Soal 12.12
+>> A = [5 4 6; 3 2 4; 4 3 5];
+B = [2 -4 7; 4 2 6; 2 -5 7];
+C = [4 3 -4; 1 1 6; 1 -7 2];
+turunan_1_A = polyder(A)
+turunan_2_A = polyder(turunan_1_A)
+turunan_1_B = polyder(B)
+turunan_2_B = polyder(turunan_1_B)
+turunan_1_C = polyder(C)
+turunan_2_C = polyder(turunan_1_C)
+
+turunan_1_A = 1×8
+40
+21
+24
+20
+8
+9
+12
+4
+
+
+
+turunan_2_A = 1×7
+280
+126
+120
+80
+24
+18
+12
+
+
+
+turunan_1_B = 1×8
+16
+28
+12
+-20
+8
+-15
+14
+6
+
+
+
+turunan_2_B = 1×7
+112
+168
+60
+-80
+24
+-30
+14
+
+
+
+turunan_1_C = 1×8
+32
+7
+6
+15
+4
+-21
+-8
+6
+
+
+
+turunan_2_C = 1×7
+224
+42
+30
+60
+12
+-42
+-8
+
+
+Soal 12.13
+>> x = [1 2 3 4 5];
+y = [3.50 43.10 108.00 190.70 500.00];
+koefisien = polyfit(x, y, 4)
+
+koefisien = 1×5
+9.0125
+-91.3750
+335.5875
+-462.7250
+213.0000
+
+
+Soal 12.14
+>> n = [1 -10 100];
+d = [1 10 500 50];
+[r, p, k] = residue(n, d)
+
+r = 3×1 complex
+0.3986 + 0.3680i
+0.3986 - 0.3680i
+0.2028 + 0.0000i
+
+
+
+p = 3×1 complex
+-4.9499 +21.7832i
+-4.9499 -21.7832i
+-0.1002 + 0.0000i
+
+
+
+k =
+
+[]
+
+Soal 12.15
+>> z = [-0.0125; -0.8688; -0.8753];
+p = [-1.5000; -0.2500; -0.7500];
+k = 2.2500;
+% Konversi zero-pole-gain menjadi fungsi alih polinomial
+[num, den] = zp2tf(z, p, k)
+
+num = 1×4
+2.2500
+3.9524
+1.7601
+0.0214
+
+
+
+den = 1×4
+1.0000
+2.5000
+1.6875
+0.2812
+
+
+Soal 12.16
+>> f = @(x) x.^3 - 4*x + 3;
+% 1. Gambar grafik dan garis nol (y = 0)
+fplot(f, [-3 3], 'LineWidth', 1.5);
+grid on; hold on;
+plot([-3 3], [0 0], '--');
+ylim([-5 5]);
+(hasil gambar di file pdf)
+>> % 2. Hitung akar berdasarkan perkiraan titik potong dari grafik
+akar_1 = fzero(f, -2.5)
+akar_2 = fzero(f, 1)
+akar_3 = fzero(f, 1.4)
+
+akar_1 =
+
+-2.3028
+
+
+akar_2 =
+
+1
+
+akar_3 =
+
+1.3028
